@@ -10,10 +10,17 @@
   <h1>弾幕ゲーム</h1>
 </header>
 <body>
-  <div class = "gameboard">
+  <div class = "game">
     <div class = "board">
-      <div class = "player">
+      <!-- ゲームボード -->
+      <canvas id="gameCanvas" width="600" height="400"></canvas>
+
+        <!-- ライフ表示 -->
+      <div class="lifeArea">
+            <h2>残りライフ</h2>
+            <p id="life">♥ ♥ ♥</p>
       </div>
+      
     </div>
   </div>
   <script type="module" src="script.js"></script>
