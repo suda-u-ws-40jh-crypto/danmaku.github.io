@@ -376,14 +376,14 @@ class Enemy {
       const baseAngle = Math.atan2(player.y - this.y, player.x - this.x);
       for (let i = -1; i <= 1; i++) {
         const a = baseAngle + i * 0.22;
-        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 3.1, Math.sin(a) * 3.1, 4.5, '#ff66b3', false));
+        bullets.push(new Bullet(this.x, this.y, Math.cos(a), Math.sin(a), 4.5, '#ff66b3', false));
       }
     } else if (this.type === 'spinner' && this.timer % 24 === 0) {
       const ways = 8;
       const spin = this.timer * 0.07;
       for (let i = 0; i < ways; i++) {
         const a = spin + (Math.PI * 2 * i) / ways;
-        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 2.5, Math.sin(a) * 2.5, 4, '#ffd166', false));
+        bullets.push(new Bullet(this.x, this.y, Math.cos(a) 0.75, Math.sin(a) * 0.75, 4, '#ffd166', false));
       }
     }
   }
@@ -396,7 +396,7 @@ class Enemy {
       const base = this.timer * 0.055;
       for (let i = 0; i < ways; i++) {
         const a = base + (Math.PI * 2 * i) / ways;
-        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 2.6, Math.sin(a) * 2.6, 4.5, '#ff5ea8', false));
+        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 0.4, Math.sin(a) * 0.4, 4.5, '#ff5ea8', false));
       }
     }
 
@@ -405,7 +405,7 @@ class Enemy {
       const aim = Math.atan2(player.y - this.y, player.x - this.x);
       for (let i = -2; i <= 2; i++) {
         const a = aim + i * 0.14;
-        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 4.0, Math.sin(a) * 4.0, 4, '#5cf2ff', false));
+        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 1.5, Math.sin(a) * 1.5, 4, '#5cf2ff', false));
       }
     }
 
@@ -415,7 +415,7 @@ class Enemy {
       const rev = -this.timer * 0.06;
       for (let i = 0; i < ways; i++) {
         const a = rev + (Math.PI * 2 * i) / ways;
-        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 2.1, Math.sin(a) * 2.1, 4, '#c77dff', false));
+        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 0.9, Math.sin(a) * 0.9, 4, '#c77dff', false));
       }
     }
   }
