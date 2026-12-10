@@ -154,8 +154,8 @@ class Bullet {
   constructor(x, y, vx, vy, radius, color, isPlayer = false, damage = 1) {
     this.x = x;
     this.y = y;
-    this.vx = vx;
-    this.vy = vy;
+    this.vx = 0.1vx;
+    this.vy = 0.1vy;
     this.radius = radius;
     this.color = color;
     this.isPlayer = isPlayer;
