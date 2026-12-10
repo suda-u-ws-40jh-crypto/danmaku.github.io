@@ -3,24 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>弾幕ゲーム</title>
+  <title>STARLIGHT DANMAKU - 弾幕シューティング</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<header>
-  <h1>弾幕ゲーム</h1>
-</header>
 <body>
-  <div class = "game">
-    <!-- ゲームボード -->
-    <canvas id="gameCanvas" width="600" height="400"></canvas>
+  <div class="game-wrapper">
+    <!-- メインのゲーム画面エリア -->
+    <div class="canvas-container">
+      <canvas id="gameCanvas" width="480" height="640"></canvas>
 
-      <!-- ライフ表示 -->
-    <div class="lifeArea">
-      <h2>残りライフ</h2>
-      <p id="life">♥ ♥ ♥</p>
+      <!-- タイトル / ゲームオーバー / クリア時のオーバーレイ -->
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title">STARLIGHT<br>DANMAKU</h1>
+        <p id="overlay-subtitle">星屑の弾幕をかいくぐり、ボスを撃破せよ</p>
+        <div id="final-score-box" class="hidden">
+          <p>FINAL SCORE: <span id="final-score">0</span></p>
+        </div>
+        <button id="start-btn" class="btn">GAME START</button>
+      </div>
     </div>
-      
+
+    <!-- 右側のステータス・操作説明パネル -->
+    <aside class="side-panel">
+      <div class="panel-box">
+        <h2>STATUS</h2>
+        <div class="stat-row">
+          <span class="label">HIGH SCORE</span>
+          <span id="ui-hiscore" class="value">0000000</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">SCORE</span>
+          <span id="ui-score" class="value">0000000</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">GRAZE</span>
+          <span id="ui-graze" class="value accent-cyan">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">LIFE</span>
+          <span id="ui-life" class="value accent-pink">♥♥♥</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">BOMB</span>
+          <span id="ui-bomb" class="value accent-yellow">★★★</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">WAVE</span>
+          <span id="ui-wave" class="value">1</span>
+        </div>
+      </div>
+
+      <div class="panel-box controls">
+        <h2>CONTROLS</h2>
+        <ul>
+          <li><kbd>↑↓←→</kbd> / <kbd>WASD</kbd> 移動</li>
+          <li><kbd>Shift</kbd> 低速移動（判定表示）</li>
+          <li><kbd>Z</kbd> / <kbd>Space</kbd> ショット</li>
+          <li><kbd>X</kbd> ボム（弾消し＆無敵）</li>
+          <li><kbd>P</kbd> 一時停止</li>
+        </ul>
+      </div>
+    </aside>
   </div>
-  <script type="module" src="script.js"></script>
+
+  <script src="game.js"></script>
 </body>
 </html>
