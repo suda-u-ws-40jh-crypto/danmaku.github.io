@@ -383,7 +383,7 @@ class Enemy {
       const spin = this.timer * 0.07;
       for (let i = 0; i < ways; i++) {
         const a = spin + (Math.PI * 2 * i) / ways;
-        bullets.push(new Bullet(this.x, this.y, Math.cos(a) 0.75, Math.sin(a) * 0.75, 4, '#ffd166', false));
+        bullets.push(new Bullet(this.x, this.y, Math.cos(a) * 0.75, Math.sin(a) * 0.75, 4, '#ffd166', false));
       }
     }
   }
