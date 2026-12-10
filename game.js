@@ -177,4 +177,4 @@ class Bullet {
       ctx.shadowColor = this.color;
       ctx.shadowBlur = 8;
       ctx.beginPath();
-      ctx.ellipse(this.x, this.y, this.radius * 0.7, this.radius * 2.2, 0
+      ctx.ellipse(this.x, this.y, this.radius * 0.7, this.radius * 2.2, 0)
